@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101126">
+    <meta name="description" content="A little New Year surprise, made with love for Shreyu.">
+
+    <title>For Shreyu 🎀 | The First Star of 2027</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC CONTROL -->
+    <button id="musicButton" class="music-control" type="button">
+        ♫ Play Music
+    </button>
+
+
+    <!-- BACKGROUND CANVASES -->
+    <canvas id="stars"></canvas>
+    <canvas id="fireworks"></canvas>
+
+
+    <!-- MAIN EXPERIENCE -->
+    <main class="scene">
+
+
+        <!-- =================================
+             SCENE 1: OPENING
+        ================================== -->
+
+        <section class="content visible" id="intro">
+
+            <div class="moon"></div>
+
+            <p class="eyebrow">
+                A LITTLE NEW YEAR SURPRISE
+            </p>
+
+            <h1>
+                The First Star<br>
+                of 2027
+            </h1>
+
+            <p class="intro-message">
+                Before the stars change...
+                there's something waiting for you.
+            </p>
+
+            <h2 class="recipient-name">
+                For Shreyu 🎀
+            </h2>
+
+            <button id="openButton" type="button">
+                Open your surprise ✨
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             SCENE 2: ENVELOPE
+        ================================== -->
+
+        <section class="invitation hidden" id="invitation">
+
+            <p class="eyebrow">
+                SOMETHING FROM MY HEART
+            </p>
+
+            <h2>
+                A little letter...
+            </h2>
+
+            <div class="envelope-container" id="envelope">
+
+                <div class="envelope-glow"></div>
+
+                <div class="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="envelope-paper"></div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="envelope-heart">
+                        ♡
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="invitation-message">
+                There's something I'd like you to read.
+            </p>
+
+            <button id="letterButton" type="button">
+                Unfold this little surprise 💌
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             SCENE 3: PERSONAL LETTER
+        ================================== -->
+
+        <section class="letter-scene hidden" id="letterScene">
+
+            <p class="eyebrow">
+                A FEW WORDS FROM ME
+            </p>
+
+            <div class="letter-card">
+
+                <p class="letter-heading">
+                    Dear Shreyu,
+                </p>
+
+                <p class="letter-text">
+                    As this year comes to an end,
+                    I just wanted to leave you with
+                    something beautiful.
+                </p>
+
+                <p class="letter-text">
+                    Some people make ordinary moments
+                    feel a little more special.
+                    And I'm glad our paths crossed.
+                </p>
+
+                <p class="letter-signature">
+                    With a little warmth,<br>
+                    Vansh ♡
+                </p>
+
+            </div>
+
+            <button id="continueButton" type="button">
+                One more little surprise ✨
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================
+             SCENE 4: NEW YEAR
+        ================================== -->
+
+        <section class="year-scene hidden" id="yearScene">
+
+            <div class="year-content">
+
+                <p class="eyebrow">
+                    A NEW CHAPTER BEGINS
+                </p>
+
+                <h1 class="year-old">
+                    Goodbye, 2026
+                </h1>
+
+                <div class="year-divider">
+                    ✧
+                </div>
+
+                <h1 class="year-new">
+                    Hello, 2027
+                </h1>
+
+                <p class="year-message">
+                    May this year be kinder,
+                    brighter and more beautiful
+                    than you ever imagined.
+                </p>
+
+                <p class="year-wish">
+                    You deserve all the happiness in the world.
+                </p>
+
+                <button id="celebrateButton" type="button">
+                    Celebrate 2027 ✨
+                </button>
+
+                <p class="celebration-note" id="celebrationNote">
+                    Here's to a beautiful new beginning ♡
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             SCENE 5: FINAL 3D GARDEN
+        ================================== -->
+
+        <section class="final-scene hidden" id="finalScene">
+
+            <!-- THREE.JS RENDERING AREA -->
+            <div id="garden3d"></div>
+
+            <!-- FINAL PERSONAL MESSAGE -->
+            <div class="garden-content">
+
+                <p class="eyebrow">
+                    A LITTLE PLACE JUST FOR YOU
+                </p>
+
+                <h1>
+                    Welcome to 2027, Shreyu
+                </h1>
+
+                <p class="garden-message">
+                    May this year bring you beautiful moments,
+                    unexpected happiness and countless reasons to smile.
+                </p>
+
+                <div class="garden-signature">
+                    With love, Vansh ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <!-- EXISTING WEBSITE LOGIC -->
+    <script src="js/script.js"></script>
+
+    <!-- NEW THREE.JS GARDEN -->
+    <script type="module" src="js/garden3d.js"></script>
+
+</body>
+</html>
