@@ -34,13 +34,11 @@ function changeScene(from, to) {
     transitionRunning = true;
 
     from.classList.remove("visible");
-
     from.classList.add("hidden");
 
     setTimeout(() => {
 
         to.classList.remove("hidden");
-
         to.classList.add("visible");
 
         transitionRunning = false;
@@ -50,63 +48,7 @@ function changeScene(from, to) {
 
 
 // ============================================
-// 3. OPENING SCENE
-// ============================================
-
-if (openButton) {
-
-    openButton.addEventListener("click", () => {
-
-        changeScene(intro, invitation);
-
-    });
-
-}
-
-
-// ============================================
-// 4. ENVELOPE SCENE
-// ============================================
-
-if (letterButton) {
-
-    letterButton.addEventListener("click", () => {
-
-        changeScene(invitation, letterScene);
-
-    });
-
-}
-
-if (envelope) {
-
-    envelope.addEventListener("click", () => {
-
-        if (letterButton) {
-            letterButton.click();
-        }
-
-    });
-
-}
-
-
-// ============================================
-// 5. LETTER SCENE
-// ============================================
-
-if (continueButton) {
-
-    continueButton.addEventListener("click", () => {
-
-        changeScene(letterScene, yearScene);
-
-    });
-
-}
-
-// ============================================
-// 6. BACKGROUND MUSIC
+// 3. BACKGROUND MUSIC
 // ============================================
 
 const music = document.getElementById("backgroundMusic");
@@ -114,29 +56,35 @@ const musicButton = document.getElementById("musicButton");
 
 let musicStarted = false;
 
+async function startMusic() {
+
+    if (!music || !musicButton) return;
+
+    if (!music.paused) return;
+
+    try {
+
+        await music.play();
+
+        musicStarted = true;
+
+        musicButton.textContent = "♫ Pause Music";
+
+    } catch (error) {
+
+        console.log("Music playback blocked:", error);
+
+        musicButton.textContent = "♫ Play Music";
+
+    }
+
+}
+
 if (music && musicButton) {
 
     music.volume = 0.7;
 
-    async function startMusic() {
-
-        if (!music.paused) return;
-
-        try {
-
-            await music.play();
-
-            musicStarted = true;
-
-            musicButton.textContent = "♫ Pause Music";
-
-        } catch (error) {
-
-            console.log("Music playback blocked:", error);
-
-        }
-
-    }
+    musicButton.textContent = "♫ Play Music";
 
     musicButton.addEventListener("click", async (event) => {
 
@@ -159,6 +107,67 @@ if (music && musicButton) {
 }
 
 
+// ============================================
+// 4. OPENING SCENE
+// ============================================
+
+if (openButton) {
+
+    openButton.addEventListener("click", () => {
+
+        // Start music from the user's direct interaction.
+        startMusic();
+
+        changeScene(intro, invitation);
+
+    });
+
+}
+
+
+// ============================================
+// 5. ENVELOPE SCENE
+// ============================================
+
+if (letterButton) {
+
+    letterButton.addEventListener("click", () => {
+
+        changeScene(invitation, letterScene);
+
+    });
+
+}
+
+if (envelope) {
+
+    envelope.addEventListener("click", () => {
+
+        if (letterButton) {
+
+            letterButton.click();
+
+        }
+
+    });
+
+}
+
+
+// ============================================
+// 6. LETTER SCENE
+// ============================================
+
+if (continueButton) {
+
+    continueButton.addEventListener("click", () => {
+
+        changeScene(letterScene, yearScene);
+
+    });
+
+}
+
 
 // ============================================
 // 7. BACKGROUND STARS
@@ -177,7 +186,6 @@ function resizeStars() {
     if (!starsCanvas) return;
 
     starsCanvas.width = window.innerWidth;
-
     starsCanvas.height = window.innerHeight;
 
     stars = [];
@@ -204,7 +212,7 @@ function resizeStars() {
 
 function animateStars() {
 
-    if (!starsContext || !starsCanvas) return;
+    if (!starsContext) return;
 
     starsContext.clearRect(
         0,
@@ -252,7 +260,7 @@ window.addEventListener("resize", resizeStars);
 
 
 // ============================================
-// 8. FIREWORKS SYSTEM
+// 8. FIREWORKS SETUP
 // ============================================
 
 const fireworksCanvas = document.getElementById("fireworks");
@@ -262,36 +270,22 @@ const fctx = fireworksCanvas
     : null;
 
 let rockets = [];
-
 let particles = [];
-
 let petals = [];
 
 let celebrationStarted = false;
-
 let fireworksAnimationRunning = false;
-
-let celebrationTimer = null;
-
 
 function resizeFireworks() {
 
-    if (!fireworksCanvas) return;
+    if (!fireworksCanvas || !fctx) return;
 
-    fireworksCanvas.width =
-        window.innerWidth * Math.min(window.devicePixelRatio, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-    fireworksCanvas.height =
-        window.innerHeight * Math.min(window.devicePixelRatio, 1.5);
+    fireworksCanvas.width = window.innerWidth * dpr;
+    fireworksCanvas.height = window.innerHeight * dpr;
 
-    fctx.setTransform(
-        Math.min(window.devicePixelRatio, 1.5),
-        0,
-        0,
-        Math.min(window.devicePixelRatio, 1.5),
-        0,
-        0
-    );
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 }
 
@@ -309,7 +303,6 @@ class FireworkParticle {
     constructor(x, y, color) {
 
         this.x = x;
-
         this.y = y;
 
         const angle = Math.random() * Math.PI * 2;
@@ -317,7 +310,6 @@ class FireworkParticle {
         const speed = Math.random() * 5 + 1;
 
         this.vx = Math.cos(angle) * speed;
-
         this.vy = Math.sin(angle) * speed;
 
         this.alpha = 1;
@@ -333,7 +325,6 @@ class FireworkParticle {
     update() {
 
         this.x += this.vx;
-
         this.y += this.vy;
 
         this.vy += 0.035;
@@ -353,7 +344,6 @@ class FireworkParticle {
         fctx.fillStyle = this.color;
 
         fctx.shadowBlur = 12;
-
         fctx.shadowColor = this.color;
 
         fctx.beginPath();
@@ -443,7 +433,6 @@ class FireworkRocket {
         fctx.fillStyle = this.color;
 
         fctx.shadowBlur = 15;
-
         fctx.shadowColor = this.color;
 
         fctx.beginPath();
@@ -466,7 +455,7 @@ class FireworkRocket {
 
 
 // ============================================
-// 11. FLOATING ROSE PETALS
+// 11. ROSE PETALS
 // ============================================
 
 class RosePetal {
@@ -576,7 +565,6 @@ function animateFireworks() {
     particles = particles.filter(particle => {
 
         particle.update();
-
         particle.draw();
 
         return particle.alpha > 0;
@@ -586,7 +574,6 @@ function animateFireworks() {
     petals.forEach(petal => {
 
         petal.update();
-
         petal.draw();
 
     });
@@ -597,12 +584,10 @@ function animateFireworks() {
 
 
 // ============================================
-// 13. START CELEBRATION
+// 13. CELEBRATION
 // ============================================
 
 function startCelebration() {
-
-    // Prevent multiple starts
 
     if (celebrationStarted) return;
 
@@ -610,19 +595,19 @@ function startCelebration() {
 
     fireworksAnimationRunning = true;
 
-    console.log("✨ Celebration manually started!");
+    console.log("Celebration started manually!");
 
-    // Reset fireworks canvas
+    rockets = [];
+    particles = [];
+    petals = [];
 
     if (fireworksCanvas) {
 
-        fireworksCanvas.style.opacity = "1";
-
         fireworksCanvas.style.transition = "none";
 
-    }
+        fireworksCanvas.style.opacity = "1";
 
-    // Initial fireworks
+    }
 
     for (let i = 0; i < 5; i++) {
 
@@ -630,20 +615,18 @@ function startCelebration() {
 
     }
 
-    // Floating petals
-
     for (let i = 0; i < 35; i++) {
 
         petals.push(new RosePetal());
 
     }
 
-    // Reveal celebration note
-
     const celebrationNote =
         document.getElementById("celebrationNote");
 
     if (celebrationNote) {
+
+        celebrationNote.classList.remove("visible");
 
         setTimeout(() => {
 
@@ -653,11 +636,7 @@ function startCelebration() {
 
     }
 
-    // Start animation
-
     animateFireworks();
-
-    // Launch additional fireworks
 
     const rocketInterval = setInterval(() => {
 
@@ -665,17 +644,14 @@ function startCelebration() {
 
     }, 700);
 
-    // ========================================
-    // 10-SECOND CELEBRATION TIMER
-    // ========================================
 
-    celebrationTimer = setTimeout(() => {
+    // 10-second celebration timer
+
+    setTimeout(() => {
 
         clearInterval(rocketInterval);
 
-        console.log("Fireworks ending...");
-
-        // Fade fireworks
+        console.log("Celebration finished. Entering garden.");
 
         if (fireworksCanvas) {
 
@@ -686,15 +662,11 @@ function startCelebration() {
 
         }
 
-        // Stop animation and enter garden
-
         setTimeout(() => {
 
             fireworksAnimationRunning = false;
 
             changeScene(yearScene, finalScene);
-
-            console.log("🌙 Entering the magical garden!");
 
         }, 2000);
 
@@ -715,8 +687,6 @@ if (celebrateButton) {
 
         event.preventDefault();
 
-        // Ignore repeated taps
-
         if (celebrationStarted) return;
 
         celebrateButton.disabled = true;
@@ -735,22 +705,10 @@ if (celebrateButton) {
 // 15. INITIAL STATE
 // ============================================
 
-// Make sure the opening scene is visible.
-
-if (intro) {
-
-    intro.classList.remove("hidden");
-
-    intro.classList.add("visible");
-
-}
-
-// Make sure the celebration has NOT started.
-
 celebrationStarted = false;
 
 fireworksAnimationRunning = false;
 
-console.log("🎀 Shreyu 2027 website initialized.");
+console.log("Shreyu 2027 website loaded.");
 
 console.log("Waiting for manual celebration button click.");
