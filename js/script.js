@@ -105,13 +105,11 @@ if (continueButton) {
 
 }
 
-
 // ============================================
 // 6. BACKGROUND MUSIC
 // ============================================
 
 const music = document.getElementById("backgroundMusic");
-
 const musicButton = document.getElementById("musicButton");
 
 let musicStarted = false;
@@ -122,7 +120,7 @@ if (music && musicButton) {
 
     async function startMusic() {
 
-        if (musicStarted) return;
+        if (!music.paused) return;
 
         try {
 
@@ -134,17 +132,11 @@ if (music && musicButton) {
 
         } catch (error) {
 
-            console.log("Waiting for user interaction to start music.");
+            console.log("Music playback blocked:", error);
 
         }
 
     }
-
-    window.addEventListener("load", startMusic);
-
-    document.addEventListener("pointerdown", startMusic, {
-        once: true
-    });
 
     musicButton.addEventListener("click", async (event) => {
 
@@ -152,19 +144,7 @@ if (music && musicButton) {
 
         if (music.paused) {
 
-            try {
-
-                await music.play();
-
-                musicStarted = true;
-
-                musicButton.textContent = "♫ Pause Music";
-
-            } catch (error) {
-
-                console.error("Music playback failed:", error);
-
-            }
+            await startMusic();
 
         } else {
 
@@ -177,6 +157,7 @@ if (music && musicButton) {
     });
 
 }
+
 
 
 // ============================================
